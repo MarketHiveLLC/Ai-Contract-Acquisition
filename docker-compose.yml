@@ -1,0 +1,21 @@
+services:
+  postgres:
+    # Pin the local development database to a tested minor release so its
+    # initialization behavior remains reproducible for every contributor.
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-contract_acquisition}
+      POSTGRES_USER: ${POSTGRES_USER:-contract_acquisition}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-development}
+    ports:
+      # Avoid host PostgreSQL services commonly found on 5432 and 5433.
+      - "15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  postgres_data:

@@ -1,0 +1,12 @@
+{
+  "name": "ai-contract-acquisition",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @contract-acquisition/api --filter @contract-acquisition/web dev",
+    "build": "pnpm --filter @contract-acquisition/api build && pnpm --filter @contract-acquisition/web build",
+    "test": "pnpm --filter @contract-acquisition/api test && pnpm --filter @contract-acquisition/web test",
+    "lint": "pnpm --filter @contract-acquisition/api lint && pnpm --filter @contract-acquisition/web lint"
+  }
+}
